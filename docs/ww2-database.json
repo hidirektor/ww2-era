@@ -1,0 +1,238 @@
+{
+  "database_metadata": {
+    "name": "WWII MASTER DATABASE",
+    "description": "Comprehensive database of World War II equipment including tanks, planes, ships, weapons, and other equipment.",
+    "version": "1.0.0",
+    "total_entries": 25
+  },
+  "tanks": [
+    {
+      "id": "tank_tiger_1",
+      "name": "Tiger I",
+      "faction": "Germany",
+      "type": "Heavy Tank",
+      "crew": 5,
+      "introduction_year": 1942,
+      "primary_weapon": "88 mm KwK 36 L/56",
+      "description": "German heavy tank known for its thick armor and powerful 88mm gun."
+    },
+    {
+      "id": "tank_m4_sherman",
+      "name": "M4 Sherman",
+      "faction": "USA",
+      "type": "Medium Tank",
+      "crew": 5,
+      "introduction_year": 1942,
+      "primary_weapon": "75 mm M3 L/40",
+      "description": "The most widely used medium tank by the United States and Western Allies."
+    },
+    {
+      "id": "tank_t34_76",
+      "name": "T-34",
+      "faction": "Soviet Union",
+      "type": "Medium Tank",
+      "crew": 4,
+      "introduction_year": 1940,
+      "primary_weapon": "76.2 mm F-34",
+      "description": "Soviet medium tank that had a profound and lasting effect on the field of tank design."
+    },
+    {
+      "id": "tank_panther",
+      "name": "Panther",
+      "faction": "Germany",
+      "type": "Medium Tank",
+      "crew": 5,
+      "introduction_year": 1943,
+      "primary_weapon": "75 mm KwK 42 L/70",
+      "description": "German medium tank deployed on the Eastern and Western Fronts."
+    },
+    {
+      "id": "tank_churchill",
+      "name": "Churchill Infantry Tank",
+      "faction": "UK",
+      "type": "Heavy Infantry Tank",
+      "crew": 5,
+      "introduction_year": 1941,
+      "primary_weapon": "Ordnance QF 6-pounder",
+      "description": "British heavy infantry tank used in the Second World War."
+    }
+  ],
+  "planes": [
+    {
+      "id": "plane_p51_mustang",
+      "name": "P-51 Mustang",
+      "faction": "USA",
+      "type": "Fighter",
+      "crew": 1,
+      "introduction_year": 1942,
+      "max_speed_kmh": 708,
+      "primary_armament": "6 × 0.50 in M2 Browning machine guns"
+    },
+    {
+      "id": "plane_bf109",
+      "name": "Messerschmitt Bf 109",
+      "faction": "Germany",
+      "type": "Fighter",
+      "crew": 1,
+      "introduction_year": 1937,
+      "max_speed_kmh": 640,
+      "primary_armament": "2 × 13 mm MG 131, 1 × 20 mm MG 151/20"
+    },
+    {
+      "id": "plane_spitfire",
+      "name": "Supermarine Spitfire",
+      "faction": "UK",
+      "type": "Fighter",
+      "crew": 1,
+      "introduction_year": 1938,
+      "max_speed_kmh": 595,
+      "primary_armament": "2 × 20 mm cannons, 4 × 0.303 in machine guns"
+    },
+    {
+      "id": "plane_a6m_zero",
+      "name": "A6M Zero",
+      "faction": "Japan",
+      "type": "Fighter",
+      "crew": 1,
+      "introduction_year": 1940,
+      "max_speed_kmh": 533,
+      "primary_armament": "2 × 20 mm Type 99 cannons, 2 × 7.7 mm Type 97 machine guns"
+    },
+    {
+      "id": "plane_il2_sturmovik",
+      "name": "Ilyushin Il-2 Sturmovik",
+      "faction": "Soviet Union",
+      "type": "Ground Attack",
+      "crew": 2,
+      "introduction_year": 1941,
+      "max_speed_kmh": 414,
+      "primary_armament": "2 × 23 mm VYa-23 cannons, bombs and rockets"
+    }
+  ],
+  "ships": [
+    {
+      "id": "ship_bismarck",
+      "name": "Bismarck",
+      "faction": "Germany",
+      "type": "Battleship",
+      "length_m": 251,
+      "introduction_year": 1940,
+      "displacement_tons": 50300
+    },
+    {
+      "id": "ship_uss_enterprise",
+      "name": "USS Enterprise (CV-6)",
+      "faction": "USA",
+      "type": "Aircraft Carrier",
+      "length_m": 252,
+      "introduction_year": 1938,
+      "displacement_tons": 25500
+    },
+    {
+      "id": "ship_hms_hood",
+      "name": "HMS Hood",
+      "faction": "UK",
+      "type": "Battlecruiser",
+      "length_m": 262,
+      "introduction_year": 1920,
+      "displacement_tons": 46680
+    },
+    {
+      "id": "ship_yamato",
+      "name": "Yamato",
+      "faction": "Japan",
+      "type": "Battleship",
+      "length_m": 263,
+      "introduction_year": 1941,
+      "displacement_tons": 71659
+    },
+    {
+      "id": "ship_u505",
+      "name": "U-505 (Type IXC U-boat)",
+      "faction": "Germany",
+      "type": "Submarine",
+      "length_m": 76.7,
+      "introduction_year": 1941,
+      "displacement_tons": 1120
+    }
+  ],
+  "weapons": [
+    {
+      "id": "wpn_m1_garand",
+      "name": "M1 Garand",
+      "faction": "USA",
+      "type": "Semi-Automatic Rifle",
+      "caliber": ".30-06 Springfield",
+      "capacity": 8
+    },
+    {
+      "id": "wpn_kar98k",
+      "name": "Karabiner 98k",
+      "faction": "Germany",
+      "type": "Bolt-Action Rifle",
+      "caliber": "7.92×57mm Mauser",
+      "capacity": 5
+    },
+    {
+      "id": "wpn_ppsh41",
+      "name": "PPSh-41",
+      "faction": "Soviet Union",
+      "type": "Submachine Gun",
+      "caliber": "7.62×25mm Tokarev",
+      "capacity": 71
+    },
+    {
+      "id": "wpn_stg44",
+      "name": "StG 44",
+      "faction": "Germany",
+      "type": "Assault Rifle",
+      "caliber": "7.92×33mm Kurz",
+      "capacity": 30
+    },
+    {
+      "id": "wpn_thompson",
+      "name": "Thompson Submachine Gun",
+      "faction": "USA",
+      "type": "Submachine Gun",
+      "caliber": ".45 ACP",
+      "capacity": 30
+    }
+  ],
+  "equipment": [
+    {
+      "id": "eq_m1_helmet",
+      "name": "M1 Helmet",
+      "faction": "USA",
+      "type": "Headgear",
+      "material": "Steel"
+    },
+    {
+      "id": "eq_stahlhelm",
+      "name": "Stahlhelm",
+      "faction": "Germany",
+      "type": "Headgear",
+      "material": "Steel"
+    },
+    {
+      "id": "eq_scr300",
+      "name": "SCR-300 (Walkie-Talkie)",
+      "faction": "USA",
+      "type": "Communication",
+      "material": "Electronics/Metal"
+    },
+    {
+      "id": "eq_jerrycan",
+      "name": "Jerrycan",
+      "faction": "Germany",
+      "type": "Logistics",
+      "material": "Steel"
+    },
+    {
+      "id": "eq_enigma",
+      "name": "Enigma Machine",
+      "faction": "Germany",
+      "type": "Cryptography",
+      "material": "Wood/Metal/Electronics"
+    }
+  ]
+}
