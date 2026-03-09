@@ -1,29 +1,6 @@
 import type {Metadata} from "next";
-import {Cinzel, Inter, Libre_Baskerville, Source_Sans_3} from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
-  subsets: ["latin"],
-});
-
-const libreBaskerville = Libre_Baskerville({
-  weight: ["400", "700"],
-  variable: "--font-libre-baskerville",
-  subsets: ["latin"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const sourceSans = Source_Sans_3({
-  variable: "--font-source-sans",
-  subsets: ["latin"],
-});
+import {ConditionalFooter, ConditionalNavbar} from "@/components/layout/ConditionalLayoutElements";
 
 export const metadata: Metadata = {
   title: "WW2 Archive — World War II Historical Research Archive",
@@ -48,14 +25,15 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link href="https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.css" rel="stylesheet" />
+        <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet" />
       </head>
       <body
-        className={`${cinzel.variable} ${libreBaskerville.variable} ${inter.variable} ${sourceSans.variable} antialiased min-h-screen flex flex-col font-body bg-ww2-bg text-ww2-text-pri`}
+        className={`font-sans antialiased min-h-screen flex flex-col bg-ww2-bg text-ww2-text-pri`}
       >
         <div className="archival-noise"></div>
-        <Navbar />
+        <ConditionalNavbar />
         <main className="flex-1 relative z-10">{children}</main>
-        <Footer />
+        <ConditionalFooter />
       </body>
     </html>
   );

@@ -37,13 +37,9 @@
   --color-neutral: var(--color-ww2-steel);
   --color-neutral-content: var(--color-ww2-text-pri);
 
-  --font-cinzel: var(--font-cinzel), serif;
-  --font-baskerville: var(--font-libre-baskerville), serif;
-  --font-inter: var(--font-inter), sans-serif;
-  --font-source-sans: var(--font-source-sans), sans-serif;
-
-  --font-heading: var(--font-cinzel), serif;
-  --font-body: var(--font-inter), sans-serif;
+  --font-heading: 'SF Pro Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: 'SF Pro Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: 'SF Pro Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 html {

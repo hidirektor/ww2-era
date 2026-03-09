@@ -21,7 +21,7 @@ export default function HomePage() {
 		}));
 
 	return (
-		<div className="relative w-full h-[calc(100vh-64px)] overflow-hidden bg-ww2-bg">
+		<div className="relative w-full h-screen overflow-hidden bg-ww2-bg">
 			<div className="absolute inset-0 z-0">
 				<MapboxViewer events={globeEvents} />
 			</div>
