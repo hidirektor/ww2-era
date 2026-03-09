@@ -1,65 +1,236 @@
-import Image from "next/image";
+import Link from "next/link";
+import { getAllMeta, getTimelineEvents } from "@/lib/content";
+import EntryCard from "@/components/content/EntryCard";
+import GlobeWrapper from "@/components/three/GlobeWrapper";
+import TimelineWrapper from "@/components/three/TimelineWrapper";
 
-export default function Home() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+const sections = [
+	{
+		title: "Timeline",
+		description: "Explore the chronological progression of World War II from 1939 to 1945",
+		href: "/timeline",
+		icon: "📅",
+	},
+	{
+		title: "Events",
+		description: "Major historical events, battles, political decisions, and turning points",
+		href: "/events",
+		icon: "⚡",
+	},
+	{
+		title: "Countries",
+		description: "The role of each nation in the war, from pre-war conditions to outcomes",
+		href: "/countries",
+		icon: "🏳️",
+	},
+	{
+		title: "People",
+		description: "Political leaders, military commanders, scientists, and key figures",
+		href: "/people",
+		icon: "👤",
+	},
+	{
+		title: "Operations",
+		description: "Detailed documentation of military operations and major battles",
+		href: "/operations",
+		icon: "⚔️",
+	},
+	{
+		title: "Equipment",
+		description: "Technical and historical documentation of military equipment",
+		href: "/equipment",
+		icon: "🔧",
+	},
+	{
+		title: "Sources",
+		description: "Books, films, documentaries, academic papers, and official documents",
+		href: "/sources",
+		icon: "📚",
+	},
+];
+
+export default function HomePage() {
+	const allEntries = getAllMeta();
+	const recentEntries = allEntries.slice(0, 6);
+	const timelineEvents = getTimelineEvents();
+
+	const globeEvents = allEntries
+		.filter((e) => e.coordinates)
+		.map((e) => ({
+			title: e.title,
+			lat: e.coordinates!.lat,
+			lng: e.coordinates!.lng,
+			slug: e.slug,
+			category: e.category,
+			date: new Date(e.date).toLocaleDateString("en-US", {
+				year: "numeric",
+				month: "short",
+				day: "numeric",
+			}),
+		}));
+
+	const timeline3DEvents = timelineEvents.map((e) => ({
+		title: e.title,
+		date: e.date,
+		slug: e.slug,
+		category: e.category,
+		summary: e.summary,
+	}));
+
+	const stats = [
+		{ label: "Total Entries", value: allEntries.length },
+		{
+			label: "Countries",
+			value: new Set(allEntries.flatMap((e) => e.country)).size,
+		},
+		{
+			label: "Categories",
+			value: new Set(allEntries.map((e) => e.category)).size,
+		},
+		{
+			label: "Sources Cited",
+			value: allEntries.reduce((sum, e) => sum + e.sources.length, 0),
+		},
+	];
+
+	return (
+		<div>
+			{/* Hero Section */}
+			<section className="relative overflow-hidden bg-gradient-to-b from-base-200 to-base-100">
+				<div className="max-w-7xl mx-auto px-4 lg:px-8 py-16 lg:py-24">
+					<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+						<div>
+							<div className="text-xs uppercase tracking-[0.3em] text-primary font-semibold mb-4">
+								Digital Historical Archive
+							</div>
+							<h1 className="text-4xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+								World War II
+								<br />
+								<span className="text-primary">Research Archive</span>
+							</h1>
+							<p className="text-lg text-base-content/60 leading-relaxed mb-8 max-w-xl">
+								A neutral, academically structured digital archive documenting
+								the Second World War through verified historical sources,
+								interactive visualizations, and comprehensive research materials.
+							</p>
+							<div className="flex flex-wrap gap-3">
+								<Link href="/timeline" className="btn btn-primary">
+									Explore Timeline
+								</Link>
+								<Link href="/events" className="btn btn-outline">
+									Browse Archive
+								</Link>
+								<Link href="/search" className="btn btn-ghost">
+									🔍 Search
+								</Link>
+							</div>
+						</div>
+						<div className="hidden lg:block">
+						<GlobeWrapper events={globeEvents} />
+						</div>
+					</div>
+				</div>
+			</section>
+
+			{/* Stats */}
+			<section className="bg-base-200/50 border-y border-base-300">
+				<div className="max-w-7xl mx-auto px-4 lg:px-8 py-6">
+					<div className="stats stats-vertical md:stats-horizontal w-full bg-transparent">
+						{stats.map((stat) => (
+							<div key={stat.label} className="stat">
+								<div className="stat-title text-xs uppercase tracking-wider">
+									{stat.label}
+								</div>
+								<div className="stat-value text-primary text-2xl">
+									{stat.value}
+								</div>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			{/* Archive Sections */}
+			<section className="max-w-7xl mx-auto px-4 lg:px-8 py-16">
+				<div className="text-center mb-12">
+					<h2 className="text-3xl font-bold mb-3">Archive Sections</h2>
+					<p className="text-base-content/60 max-w-2xl mx-auto">
+						Navigate through comprehensive historical documentation organized by
+						category. Each section contains detailed, source-cited entries
+						following academic standards.
+					</p>
+				</div>
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+					{sections.map((section) => (
+						<Link key={section.href} href={section.href}>
+							<div className="card bg-base-200 hover:bg-base-300 transition-all duration-200 h-full border border-base-300 hover:border-primary/30 cursor-pointer group">
+								<div className="card-body p-5">
+									<div className="text-3xl mb-2">{section.icon}</div>
+									<h3 className="card-title text-lg group-hover:text-primary transition-colors">
+										{section.title}
+									</h3>
+									<p className="text-sm text-base-content/60">
+										{section.description}
+									</p>
+								</div>
+							</div>
+						</Link>
+					))}
+				</div>
+			</section>
+
+			{/* 3D Timeline Preview */}
+			{timeline3DEvents.length > 0 && (
+				<section className="max-w-7xl mx-auto px-4 lg:px-8 py-16">
+					<div className="text-center mb-8">
+						<h2 className="text-3xl font-bold mb-3">Interactive Timeline</h2>
+						<p className="text-base-content/60 max-w-2xl mx-auto">
+							Explore World War II events in an interactive 3D timeline.
+							Hover over nodes to see details, click to read more.
+							Drag to rotate, scroll to zoom.
+						</p>
+					</div>
+					<TimelineWrapper events={timeline3DEvents} />
+				</section>
+			)}
+
+			{/* Recent Entries */}
+			{recentEntries.length > 0 && (
+				<section className="max-w-7xl mx-auto px-4 lg:px-8 py-16">
+					<div className="flex items-center justify-between mb-8">
+						<div>
+							<h2 className="text-3xl font-bold">Archive Entries</h2>
+							<p className="text-base-content/60 mt-1">
+								Browse recent additions to the archive
+							</p>
+						</div>
+						<Link href="/events" className="btn btn-outline btn-sm">
+							View All →
+						</Link>
+					</div>
+					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+						{recentEntries.map((entry) => (
+							<EntryCard key={`${entry.category}-${entry.slug}`} entry={entry} />
+						))}
+					</div>
+				</section>
+			)}
+
+			{/* Academic Note */}
+			<section className="bg-base-200/50 border-t border-base-300">
+				<div className="max-w-4xl mx-auto px-4 lg:px-8 py-12 text-center">
+					<div className="text-3xl mb-4">📖</div>
+					<h2 className="text-2xl font-bold mb-3">Academic Integrity</h2>
+					<p className="text-base-content/60 leading-relaxed">
+						This archive presents verified historical information supported by
+						academic sources, official archives, and scholarly research. All
+						entries follow a standardized format with proper citations and
+						references. Where historical interpretations differ, multiple
+						perspectives are presented to maintain neutrality and scholarly
+						integrity.
+					</p>
+				</div>
+			</section>
+		</div>
+	);
 }

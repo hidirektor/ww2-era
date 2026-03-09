@@ -1,26 +1,125 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@plugin "daisyui";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* DaisyUI Theme Configuration */
+:root {
+  /* WW2 Archive dark museum theme */
+}
+
+[data-theme="ww2archive"] {
+  --p: 45 80% 40%;
+  --pf: 45 80% 30%;
+  --pc: 45 10% 10%;
+  --s: 30 30% 35%;
+  --sf: 30 30% 25%;
+  --sc: 30 10% 90%;
+  --a: 0 50% 45%;
+  --af: 0 50% 35%;
+  --ac: 0 10% 95%;
+  --n: 220 15% 18%;
+  --nf: 220 15% 12%;
+  --nc: 220 10% 85%;
+  --b1: 220 15% 10%;
+  --b2: 220 15% 8%;
+  --b3: 220 15% 6%;
+  --bc: 40 15% 85%;
+  --in: 200 80% 50%;
+  --inc: 200 80% 95%;
+  --su: 140 60% 40%;
+  --suc: 140 60% 95%;
+  --wa: 45 80% 50%;
+  --wac: 45 80% 10%;
+  --er: 0 60% 50%;
+  --erc: 0 60% 95%;
+  --rounded-box: 0.5rem;
+  --rounded-btn: 0.3rem;
+  --rounded-badge: 1rem;
+  --animation-btn: 0.2s;
+  --animation-input: 0.2s;
+  --btn-focus-scale: 0.98;
+  --border-btn: 1px;
+  --tab-border: 1px;
+  --tab-radius: 0.3rem;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, Arial, Helvetica, sans-serif);
+  background-color: oklch(var(--b1, 220 15% 10%));
+  color: oklch(var(--bc, 40 15% 85%));
+}
+
+/* Academic article styling */
+.prose-archive {
+  max-width: 75ch;
+}
+
+.prose-archive h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid oklch(var(--n));
+}
+
+.prose-archive h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-archive p {
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+}
+
+.prose-archive blockquote {
+  border-left: 4px solid oklch(var(--p));
+  padding-left: 1.25rem;
+  font-style: italic;
+  margin: 1.5rem 0;
+  color: oklch(var(--bc) / 0.8);
+}
+
+.prose-archive table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.prose-archive th,
+.prose-archive td {
+  padding: 0.75rem;
+  border: 1px solid oklch(var(--n));
+  text-align: left;
+}
+
+.prose-archive th {
+  background: oklch(var(--b2));
+  font-weight: 600;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--b2));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--n));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--nf));
 }
