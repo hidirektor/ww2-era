@@ -1,6 +1,15 @@
 import {getAllMeta} from "@/lib/content";
-import MapboxViewer from "@/components/three/MapboxViewer";
+import dynamic from "next/dynamic";
 import Link from "next/link";
+
+const MapboxViewer = dynamic(() => import("@/components/three/MapboxViewer"), {
+	ssr: false,
+	loading: () => (
+		<div className="w-full h-full flex items-center justify-center bg-ww2-bg">
+			<div className="text-ww2-text-muted text-sm animate-pulse">Loading map...</div>
+		</div>
+	),
+});
 
 export default function HomePage() {
 	const allEntries = getAllMeta();
