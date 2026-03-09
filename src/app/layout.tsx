@@ -46,6 +46,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link href="https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.css" rel="stylesheet" />
+      </head>
       <body
         className={`${cinzel.variable} ${libreBaskerville.variable} ${inter.variable} ${sourceSans.variable} antialiased min-h-screen flex flex-col font-body bg-ww2-bg text-ww2-text-pri`}
       >

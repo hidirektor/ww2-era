@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { getAllMeta, getTimelineEvents } from "@/lib/content";
+import {getAllMeta, getTimelineEvents} from "@/lib/content";
 import EntryCard from "@/components/content/EntryCard";
-import GlobeWrapper from "@/components/three/GlobeWrapper";
+import MapboxViewer from "@/components/three/MapboxViewer";
 import TimelineWrapper from "@/components/three/TimelineWrapper";
 
 const sections = [
@@ -97,36 +97,33 @@ export default function HomePage() {
 		<div>
 			{/* Hero Section */}
 			<section className="relative overflow-hidden bg-gradient-to-b from-base-200 to-base-100">
-				<div className="max-w-7xl mx-auto px-4 lg:px-8 py-16 lg:py-24">
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-						<div>
-							<div className="text-xs uppercase tracking-[0.3em] text-primary font-semibold mb-4">
-								Digital Historical Archive
+				<div className="max-w-[90rem] mx-auto px-4 lg:px-8 py-8 lg:py-16">
+					<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+						<div className="lg:col-span-5">
+							<div className="text-xs font-source-sans uppercase tracking-[0.3em] text-ww2-khaki font-bold mb-4">
+								Interactive Historical Database
 							</div>
-							<h1 className="text-4xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+							<h1 className="text-4xl lg:text-5xl xl:text-6xl font-heading font-bold tracking-tight leading-tight mb-6">
 								World War II
 								<br />
-								<span className="text-primary">Research Archive</span>
+								<span className="text-ww2-olive text-3xl lg:text-4xl xl:text-5xl mt-2 block">Research Archive</span>
 							</h1>
-							<p className="text-lg text-base-content/60 leading-relaxed mb-8 max-w-xl">
+							<p className="text-lg lg:text-xl font-body text-ww2-text-sec leading-relaxed mb-8 max-w-xl">
 								A neutral, academically structured digital archive documenting
 								the Second World War through verified historical sources,
-								interactive visualizations, and comprehensive research materials.
+								multimedia, and comprehensive interactive cartography.
 							</p>
 							<div className="flex flex-wrap gap-3">
-								<Link href="/timeline" className="btn btn-primary">
+								<Link href="/timeline" className="btn bg-ww2-olive text-ww2-bg hover:bg-ww2-khaki border-none font-bold rounded shadow-lg">
 									Explore Timeline
 								</Link>
-								<Link href="/events" className="btn btn-outline">
+								<Link href="/events" className="btn btn-outline border-ww2-steel text-ww2-text-pri hover:bg-ww2-bg-sec hover:border-ww2-olive rounded">
 									Browse Archive
-								</Link>
-								<Link href="/search" className="btn btn-ghost">
-									🔍 Search
 								</Link>
 							</div>
 						</div>
-						<div className="hidden lg:block">
-						<GlobeWrapper events={globeEvents} />
+						<div className="lg:col-span-7 h-[50vh] lg:h-[70vh] min-h-[400px]">
+							<MapboxViewer events={globeEvents} />
 						</div>
 					</div>
 				</div>
